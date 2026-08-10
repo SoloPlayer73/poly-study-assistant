@@ -13,12 +13,11 @@ app.use(express.static('public'));
 
 // --- Compteur d'usage ---
 // "Le carnet" qui se souvient combien de fois chaque IP a généré quelque chose.
-// Attention: ça se remet à zéro si tu redémarres le serveur (c'est normal pour un premier test).
+// ça se remet à zéro si je redémarres le serveur 
 const usageCounter = {};
 const LIMITE_GRATUITE = 5;
 
 // --- Prompts pour chaque mode ---
-// Modifie ces prompts pour ajuster le style des résultats.
 const PROMPTS = {
     resume: (notes) => `Tu es un assistant d'étude pour des étudiants en génie à Polytechnique Montréal.
 Voici des notes de cours. Résume-les en points clés, organisés par section/thème.
@@ -68,8 +67,7 @@ app.post('/api/generate', async (req, res) => {
             return res.status(400).json({ error: 'Mode invalide.' });
         }
 
-        // MODE_SIMULATION: si true, on ne paie rien — on retourne un faux résultat instantané.
-        // Une fois que tout marche bien, on change ça à "false" pour utiliser la vraie API.
+        //pour test sans payer
         const MODE_SIMULATION = false;
 
         let text;

@@ -1,56 +1,78 @@
-# Poly Study Assistant — Prototype v0.1
+# Poly Study Assistant
 
-Prototype fonctionnel: colle des notes de cours (ou uploade un PDF), génère un résumé,
-des flashcards, ou un examen pratique via l'API Claude.
+Un outil d'étude propulsé par l'IA qui transforme des notes de cours en résumés, flashcards et examens pratiques, via l'API Claude.
 
-## Installation
+## Fonctionnalités
 
-1. Assure-toi d'avoir Node.js installé (v18+): https://nodejs.org
-2. Ouvre un terminal dans ce dossier et installe les dépendances:
-   ```
-   npm install
-   ```
-3. Copie `.env.example` en `.env`:
-   ```
-   cp .env.example .env
-   ```
-4. Ouvre `.env` et remplace la valeur par ta vraie clé API Anthropic
-   (obtiens-en une sur https://console.anthropic.com)
+- **Résumé** — condense des notes de cours en points clés organisés
+- **Flashcards** — génère automatiquement des flashcards interactives (question/réponse) à partir des notes
+- **Examens pratiques** — génère des questions pratiques dans un format style examen, avec corrigé
+- **Support PDF** — uploade un PDF, le texte est extrait automatiquement
+- **Limitation d'usage** — système de limite d'appels par utilisateur intégré pour contrôler les coûts d'API
 
-## Lancer le projet
+## Stack technique
 
+- **Backend :** Node.js, Express
+- **Frontend :** HTML/CSS/JavaScript vanille (sans framework)
+- **IA :** API Claude (Anthropic)
+- **Extraction PDF :** pdf-parse
+
+## Démarrage
+
+### Prérequis
+
+- Node.js v18 ou supérieur
+- Une clé API Anthropic (console.anthropic.com)
+
+### Installation
+
+```bash
+git clone https://github.com/SoloPlayer73/poly-study-assistant.git
+cd poly-study-assistant
+npm install
 ```
+
+### Configuration
+
+Copie le fichier d'exemple des variables d'environnement et ajoute ta clé API :
+
+```bash
+cp .env.example .env
+```
+
+Ouvre ensuite `.env` et remplace la valeur d'exemple par ta vraie clé API Anthropic.
+
+### Lancer l'application
+
+```bash
 npm start
 ```
 
-Puis ouvre http://localhost:3000 dans ton navigateur.
+L'application sera accessible à `http://localhost:3000`.
 
 ## Structure du projet
 
 ```
 poly-study-assistant/
-├── server.js          # Backend Express — appelle l'API Claude
+├── server.js          # Backend Express — gère les routes API et les appels à l'API Claude
 ├── public/
-│   └── index.html     # Frontend (HTML/CSS/JS, pas de framework)
+│   └── index.html     # Interface utilisateur (frontend)
 ├── package.json
-└── .env                # Ta clé API (ne JAMAIS commit ce fichier sur GitHub)
+└── .env                # Clé API (non versionné — voir .gitignore)
 ```
 
-## Prochaines étapes suggérées
+## Sécurité
 
-1. **Teste avec tes vraies notes de cours** de trimestre 3 — c'est le vrai test.
-2. **Ajuste les prompts** dans `server.js` (objet `PROMPTS`) selon la qualité des résultats.
-3. **Fais tester par 5-10 collègues** avant d'ajouter d'autres features.
-4. Une fois validé, ajoute:
-   - Authentification (Supabase Auth ou Clerk)
-   - Limite d'appels gratuits par utilisateur
-   - Paiement (Stripe) pour un accès illimité
-   - Déploiement (Vercel ou Railway sont simples pour ce genre de projet)
+- Le fichier `.env` est exclu via `.gitignore` et ne doit jamais être commit.
+- Ce projet utilise actuellement une seule clé API partagée pour toutes les requêtes. En cas de déploiement public, ajouter une authentification et/ou des limites de débit plus strictes avant de partager le lien, afin d'éviter des coûts d'API imprévus.
 
-## Important — sécurité
+## Feuille de route
 
-- Ne commit JAMAIS ton fichier `.env` sur GitHub (il contient ta clé API secrète).
-  Un fichier `.gitignore` est inclus pour l'ignorer automatiquement.
-- Si tu déploies publiquement sans authentification, n'importe qui pourrait utiliser
-  ta clé API et générer des coûts — ajoute au minimum une limite de requêtes avant
-  de partager le lien publiquement.
+- [ ] Comptes utilisateurs et authentification
+- [ ] Stockage persistant du contenu généré
+- [ ] Partage de notes entre utilisateurs par cours
+- [ ] Déploiement public
+
+## Licence
+
+MIT
